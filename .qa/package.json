@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "@php-wasm/node": "3.1.73",
+    "@php-wasm/universal": "3.1.73"
+  },
+  "private": true,
+  "scripts": {
+    "test": "cd .. && node .qa/checkphp.mjs && node .qa/admin.mjs && node .qa/test-photo-match.mjs && node .qa/fit-test.mjs && node .qa/photo-editor.mjs && node .qa/photo-lab.mjs && node .qa/models.mjs && node .qa/wp-integration.mjs"
+  }
+}

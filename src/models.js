@@ -1,0 +1,59 @@
+/* All coordinates use the same 1254 x 1254 front projection. The SKU is the
+   stable key across translations. Image IDs identify the selected reference. */
+const MODELS=[
+  {
+    sku:'REF-OHC-03001',id:89,controls:[290,612,190,180],switches:'e46',product:96,name:'BMW E46',title:'Carbon Fiber Steering Wheel',price:599,shape:'flat',carbon:true,suede:true,
+    pad:[620,671,238,241], stripe:[625,15,114],axis:1244,
+    grip:'M0 409 L55 401 Q126 382 210 372 L223 500 L209 540 C183 570 170 700 198 729 L300 941 L273 980 Q254 1090 263 1166 L0 1174Z',
+    seams:['M198 381 C189 435 115 448 113 522 Q108 581 158 575','M158 722 C80 756 177 922 262 984'],
+    lower:'M120 984H460L524 1103Q540 1127 574 1143L575 1176Q614 1197 652 1176L653 1143Q697 1120 705 1103L789 990H1150V1254H120Z'
+  },
+  {
+    sku:'REF-OHC-20502',id:155,controls:[252,644,191,140],switches:'w205',product:160,name:'Mercedes W205',title:'Carbon Fiber Steering Wheel',price:499,shape:'flat',carbon:true,
+    pad:[623,678,246,249],stripe:[625,20,124],axis:1247,
+    grip:'M0 426 L77 390 Q165 343 262 337 L281 527 L213 562 L182 596 Q126 632 126 685 Q123 700 185 729 L255 898 L226 954 Q194 1023 205 1136 L0 1175Z',
+    seams:['M248 348 C233 434 143 435 131 518 Q121 584 178 578','M177 721 Q112 749 173 885 Q192 929 218 957'],
+    lower:'M120 953H1100V1254H120Z'
+  },
+  {
+    sku:'REF-OHC-07003',id:163,controls:[281,651,231,160],switches:'golf',product:173,name:'VW Golf GTI MK7',title:'Carbon Fiber LED Steering Wheel',price:469,shape:'flat',carbon:true,display:true,
+    pad:[624,674,228,236],axis:1251,
+    grip:'M0 388 L80 353 Q120 335 240 334 L275 529 L232 561 C198 592 148 668 154 698 Q161 730 188 745 L283 951 L255 982 Q233 1080 231 1152 L0 1180Z',
+    seams:['M227 347 C212 409 129 425 127 514 Q123 570 177 570','M173 737 Q104 769 176 901 Q197 950 246 989'],
+    lower:'M150 976H438L500 1091Q520 1119 574 1119H690Q733 1118 747 1091L801 976H1110V1254H140Z'
+  },
+  {
+    sku:'REF-OHC-12004',id:177,controls:[290,623,209,154],switches:'audi',product:180,name:'Audi A5 / RS5',title:'Carbon Fiber LED Steering Wheel',price:489,shape:'flat',carbon:true,display:true,
+    pad:[622,694,232,243],axis:1249,
+    grip:'M0 454 L64 409 Q134 365 263 330 L294 523 L248 568 Q201 577 184 672 Q179 700 229 703 L276 957 L256 989 Q227 1043 211 1129 L0 1164Z',
+    seams:['M248 344 C244 395 148 436 143 505 Q137 569 194 566','M188 699 C97 749 214 934 248 991'],
+    lower:'M152 984L460 918 Q619 1036 786 915L1080 984V1254H152Z'
+  },
+  {
+    sku:'REF-OHC-81006',id:188,controls:[259,692,226,244],product:193,name:'Ford Focus ST / RS',title:'Carbon Fiber LED Steering Wheel',price:549,shape:'flat',carbon:true,display:true,
+    pad:[627,710,299,258],axis:1251,
+    form:'M346 515 C380 450 876 450 908 515 C934 553 833 869 785 931 Q770 957 718 959 H536 Q485 957 465 931 C417 869 320 553 346 515Z',
+    grip:'M0 450 L51 414 Q157 376 206 384 L263 513 L241 555 L238 595 C219 623 187 597 145 686 C123 744 242 715 247 767 L242 790 L288 988 L253 1030 Q214 1054 138 1071 L0 1112Z',
+    seams:['M195 393 C182 445 140 447 111 517 Q82 593 167 587','M181 771 Q104 782 163 929 Q185 970 244 1028'],
+    lower:'M81 1024H473L554 1115Q574 1135 603 1136H654 Q687 1136 707 1113L770 1029H1167V1254H82Z'
+  },
+  {
+    sku:'REF-OHC-90007',id:196,controls:[293,658,172,158],product:205,name:'BMW E90',title:'Heated Leather Steering Wheel',price:569,shape:'round',smooth:true,heated:true,
+    pad:[621,643,223,222],stripe:[624,7,126],axis:1248,
+    grip:'M0 288 L173 215 Q228 261 253 296 L257 443 L184 454 L157 538 L175 578 L195 589 Q96 654 199 752 L209 761 L270 897 L332 1064 L258 1149 L0 1064Z',
+    seams:['M240 297 C188 361 248 394 167 455 C110 502 114 579 170 585','M187 757 C104 789 193 937 322 1046']
+  },
+  {
+    sku:'REF-OHC-05008',id:262,controls:[309,662,192,165],switches:'mazda',product:252,name:'Mazda MX-5 Miata',title:'Leather Steering Wheel',price:499,shape:'flat',
+    pad:[621,654,195,198],stripe:[624,12,119],axis:1248,
+    grip:'M0 309 L163 219 Q216 249 268 292 L308 510 L256 567 Q193 605 207 686 L223 709 L302 938 L274 979 L256 1153 L0 1176Z',
+    seams:['M248 309 C239 401 149 390 135 502 Q125 574 223 561','M219 708 Q128 728 155 827 Q190 933 266 981']
+  },
+  {
+    sku:'REF-T9-03001',id:75,controls:[322,558,212,155],switches:'tesla',product:73,name:'Tesla Model Y',title:'Heated Cyber 3.0 Square Wheel',price:499,shape:'square',smooth:true,heated:true,
+    pad:[624,704,248,252],axis:1246, stripe:[626,223,323],
+    form:'M413 493Q425 472 462 473Q626 459 789 473Q825 474 834 496Q850 517 836 571L761 917Q752 944 725 946H518Q491 945 482 915L407 571Q394 519 413 493Z',
+    grip:'M0 354 L161 275 L239 369 L260 484 Q178 560 206 633 L276 885 L154 983 H0Z',
+    seams:['M229 383 C137 426 135 499 215 487','M184 624 Q91 669 147 812 Q179 903 235 925']
+  }
+];

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refitial — Wheel Configurator</title>
+<!-- Refitial 离线定制器，改产品和选项可搜 var CONFIG。文末内嵌 WebP，无外部资源。 -->
+<style id="refitial-customizer-css">
+<!-- style.css -->
+</style>
+</head>
+<body>
+<svg class="rc-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.25 8.25 0 1 1 1.65 7.33"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 4h-5v5M15.5 4h5v5M8.5 20h-5v-5M15.5 20h5v-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.25 4.25L19 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-heat" viewBox="0 0 24 24"><path d="M6 20C1 13 11 11 6 4m6 16c-5-7 5-9 0-16m6 16c-5-7 5-9 0-16"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="i-round" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="13.5" stroke-width="2.5"/><circle cx="16" cy="16" r="4.9" stroke-width="2.2"/>
+    <path d="M3 14.5 11 15m10 0 8-.5M4 17l7.5 1m9 0 7.5-1M14 20l1 9m3-9-1 9"/>
+  </symbol>
+  <symbol id="i-flat" viewBox="0 0 32 32">
+    <path stroke-width="2.5" d="M7.6 26.8c-3-2.2-5.1-6-5.1-10.8a13.5 13.5 0 1 1 27 0c0 4.8-2.1 8.6-5.1 10.8q-1.1.9-3.1.9H10.7q-2 0-3.1-.9Z"/>
+    <circle cx="16" cy="16" r="4.9" stroke-width="2.2"/>
+    <path d="M3 14.5 11 15m10 0 8-.5M4 17l7.5 1m9 0 7.5-1M14 20l1 7m3-7-1 7"/>
+  </symbol>
+  <symbol id="i-grain" viewBox="0 0 24 24"><path d="M3 5 12 2l9 3-9 4-9-4Zm0 5 9 4 9-4M3 15l9 4 9-4"/></symbol>
+</svg>
+<header class="demo-head">
+  <div class="rc-brand">
+    <svg class="rc-mark" aria-hidden="true" width="42" height="32" viewBox="0 0 120 88"><path fill="currentColor" d="M28 2H98C116 2 121 11 114 27L107 42Q102 54 84 55L103 86H70L42 39H77Q81 39 83 34L86 27Q88 22 81 22H19Z M15 32H37L50 54H32L18 86H-9Z"/></svg>
+    <span>REFITIAL</span>
+  </div>
+  <span class="demo-section">Wheel Configurator</span>
+  <div class="demo-tools">
+    <button class="rc-reset" type="button"><svg class="rc-ico"><use href="#i-reset"/></svg><span>Reset</span></button>
+    <span class="rc-total-price" aria-live="polite"></span>
+    <button class="rc-cta rc-review" type="button">Review build <svg class="rc-ico"><use href="#i-arrow"/></svg></button>
+  </div>
+</header>
+<main class="refitial-customizer rc-moved" id="refitial-customizer">
+  <div class="rc-grid">
+    <div class="rc-preview-col">
+      <div class="rc-preview">
+        <div class="rc-stage">
+          <div class="rc-art">
+            <canvas class="rcp" width="1254" height="1254" role="img" aria-label="Customized steering wheel"></canvas>
+            <canvas class="rc-pad" width="1254" height="1254" role="img" aria-label="Airbag cover"></canvas>
+          </div>
+          <div class="rc-ground"></div>
+        </div>
+        <div class="rc-preview-label"><span class="rc-live"></span>Live preview</div>
+        <div class="rc-heated" hidden><svg class="rc-ico"><use href="#i-heat"/></svg> Heated</div>
+        <div class="rc-tools">
+          <button type="button" class="rc-save rc-icon-btn" title="Download wheel image" aria-label="Download wheel image">
+            <svg class="rc-ico"><use href="#i-save"/></svg>
+          </button>
+          <button type="button" class="rc-expand rc-icon-btn" title="Expand preview" aria-label="Expand preview" aria-expanded="false">
+            <svg class="rc-ico"><use href="#i-expand"/></svg>
+          </button>
+        </div>
+        <div class="rc-views" role="group" aria-label="Preview detail">
+          <button type="button" data-view="full" aria-pressed="true"><svg class="rc-ico"><use href="#i-round"/></svg>Full view</button>
+          <button type="button" data-view="grip" aria-pressed="false">Grip</button>
+          <button type="button" data-view="carbon" aria-pressed="false">Top</button>
+          <button type="button" data-view="cover" aria-pressed="false">Cover</button>
+        </div>
+      </div>
+    </div>
+    <div class="rc-options-col" id="rc-options-col">
+      <div class="rc-product"><div class="rc-fit"></div><h1 class="rc-title"></h1><p class="rc-caption">Installed view · Button layout varies by vehicle and trim.</p></div>
+      <div class="rc-steps"></div>
+      <section class="rc-summary" tabindex="-1">
+        <div class="rc-summary-top"><h2>Your build</h2><button class="rc-edit" type="button">Edit options</button></div>
+        <dl class="rc-summary-list"></dl>
+        <div class="rc-total">Total <span class="rc-total-price"></span></div>
+        <div class="rc-atc-slot"><button type="button" class="rc-cta single_add_to_cart_button demo-atc">Add to cart (demo)<svg class="rc-ico"><use href="#i-arrow"/></svg></button></div>
+      </section>
+      <div class="refitial-trust" id="refitial-trust"></div>
+    </div>
+  </div>
+  <dialog class="rc-gallery" aria-label="Enlarged wheel preview"></dialog>
+  <dialog class="rc-cart" aria-labelledby="rc-cart-title">
+    <button class="rc-icon-btn rc-dismiss" type="button" aria-label="Close"><svg class="rc-ico"><use href="#i-close"/></svg></button>
+    <h2 id="rc-cart-title">Cart preview</h2><p>This is a demo. No order has been placed.</p>
+    <dl class="rc-summary-list"></dl>
+    <div class="rc-total">Total <span class="rc-total-price"></span></div>
+  </dialog>
+</main>
+<noscript>Enable JavaScript to customize your wheel.</noscript>
+<script>
+<!-- models.js -->
+<!-- config.js -->
+</script>
+<script>
+<!-- controls.js -->
+</script>
+<script>
+<!-- parts.js -->
+<!-- switches.js -->
+<!-- wheel.js -->
+</script>
+<script id="refitial-customizer-js">
+<!-- app.js -->
+</script>
+<!-- 独立版材质资源。保持在源码末尾，方便阅读与修改选项。 -->
+<div hidden id="rc-assets">
+  <!-- plates -->
+  <img id="rc-pad-leather" alt="" src="@nappa@">
+  <img id="rc-pad-alcantara" alt="" src="@suede@">
+  <img id="rc-samples" alt="" src="@materials@">
+</div>
+</body>
+</html>

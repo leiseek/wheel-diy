@@ -1,0 +1,194 @@
+/* Leave the existing sticky wrapper, sentinel and translated caption in place. */
+#refitial-customizer .rc-preview > .rfp-host {
+  width: 100%;
+  height: min(600px, calc(100vh - 120px));
+  height: clamp(200px, 100svh - 120px, 600px);
+  margin-inline: auto;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#refitial-customizer .rc-preview:not(.rfp-mounted) > .rfp-host {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#refitial-customizer .rc-preview.rfp-mounted > svg.rcp {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  #refitial-customizer .rc-preview > .rfp-host {
+    max-width: 560px;
+    height: 350px;
+    height: clamp(180px, 44svh, 390px);
+  }
+
+  #refitial-customizer .rc-preview.rc-stuck > .rfp-host {
+    height: 220px;
+    height: clamp(135px, 29svh, 245px);
+  }
+}
+
+/* Keep the store's theme and its original .rcp SVG rules outside this panel. */
+#refitial-customizer .rfp-host {
+  container: rfp-preview / size;
+  background: radial-gradient(ellipse at 50% 42%, #fff, #f5f6f7 54%, #e6e9ec);
+  color: #1b1e23;
+  font: 14px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+#refitial-customizer .rfp-panel {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  padding: 4px 4px 9px;
+}
+#refitial-customizer .rfp-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  container-type: size;
+  overflow: hidden;
+}
+#refitial-customizer .rfp-scene canvas {
+  grid-area: 1 / 1;
+  display: block;
+  width: min(94cqw, 92cqh);
+  height: auto;
+  filter: drop-shadow(0 6px 5px #1e243129) drop-shadow(0 10px 12px #1c24311f);
+  transition: transform .35s cubic-bezier(.23,.8,.27,1);
+}
+#refitial-customizer .rfp-heat .rfp-wheel {
+  filter: drop-shadow(0 0 8px #ff6d1caf) drop-shadow(0 8px 9px #1c243130);
+}
+#refitial-customizer .rfp-heated {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 9px;
+  color: #ad3b00;
+  background: #fff5ea;
+}
+#refitial-customizer .rfp-panel:not([data-view=cover]) .rfp-cover,
+#refitial-customizer .rfp-panel[data-view=cover] .rfp-wheel,
+#refitial-customizer .rfp-panel[data-view=cover] .rfp-heated,
+#refitial-customizer .rfp-heated[hidden] { display: none; }
+#refitial-customizer .rfp-panel[data-view=grip] .rfp-wheel { transform: scale(3) translate(35%, 9%); }
+#refitial-customizer .rfp-panel[data-view=top] .rfp-wheel { transform: scale(3.2) translate(0, 38%); }
+
+#refitial-customizer .rfp-views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-self: center;
+  width: min(100%, 340px);
+  padding: 4px;
+  gap: 2px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 2px 11px #19253615;
+}
+#refitial-customizer .rfp-views .rfp-view {
+  appearance: none;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  height: 34px;
+  font: 550 12px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #484e56;
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#refitial-customizer .rfp-view:hover { background: #f2f3f4; }
+#refitial-customizer .rfp-view[aria-pressed=true] { color: white; background: #202124; }
+#refitial-customizer .rfp-view:focus-visible { outline: 2px solid #d94b06; outline-offset: 1px; }
+#refitial-customizer .rfp-note { text-align: center; color: #5f666e; font-size: 11px; line-height: 1.2; }
+
+/* When the original sentinel compacts the sticky panel, put tools beside the rim. */
+@container rfp-preview (max-height: 255px) {
+  #refitial-customizer .rfp-heated {top:1px;left:1px;padding:2px 5px}
+  #refitial-customizer .rfp-panel {
+    grid-template-columns: minmax(0,1fr) 66px;
+    grid-template-rows: minmax(0,1fr) auto;
+    gap: 3px;
+    padding: 6px;
+  }
+  #refitial-customizer .rfp-views {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(0,1fr));
+    max-height: 164px;
+    align-self: center;
+    height: 100%;
+    padding: 3px;
+    border-radius: 17px;
+  }
+  #refitial-customizer .rfp-views .rfp-view { height: 100%; font-size: 11px; }
+  #refitial-customizer .rfp-note { grid-column: 1 / -1; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #refitial-customizer .rfp-scene canvas { transition: none; }
+}
+
+/* The theme compacts the sticky preview from an IntersectionObserver.
+   Keep scroll anchoring from moving its sentinel back across the threshold. */
+@media (max-width: 900px) {
+  #refitial-customizer:has(.rfp-mounted) { overflow-anchor: none; }
+  #refitial-customizer:has(.rfp-mounted) .rc-step { scroll-margin-top: clamp(174px, 34svh, 286px); }
+}
+#refitial-customizer .rfp-panel[data-shape=square][data-view=top] .rfp-wheel {transform:scale(3.2) translate(0,28%)}
+
+#refitial-customizer .rfp-spokes {
+  grid-area:1 / 1;
+  width:min(94cqw,92cqh);
+  aspect-ratio:1;
+  position:relative;
+  pointer-events:none;
+}
+#refitial-customizer .rfp-panel:not([data-view=full]) .rfp-spokes {display:none}
+#refitial-customizer .rfp-spokes .rfp-zoom {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  pointer-events:auto;
+  appearance:none;
+  border:none;
+  background:none;
+  padding:0;
+  margin:0;
+  min-height:0;
+  min-width:0;
+  border-radius:18%;
+  box-shadow:none;
+  cursor:zoom-in;
+  outline-offset:2px;
+}
+#refitial-customizer .rfp-zoom:focus-visible {outline:2px solid #f56b26}
+@media(hover:hover){
+  #refitial-customizer .rfp-spokes .rfp-zoom:hover{outline:1px solid #ffffff66}
+}
+#refitial-customizer .rfp-panel[data-view=controls] .rfp-wheel {
+  transform:scale(3.5) translate(var(--rfp-x),var(--rfp-y));
+  cursor:zoom-out;
+}
+
+/* Approved photo fits never replace, infer or redraw any center hardware. */
+#refitial-customizer .rfp-panel[data-shape=photo] {background:#fff}
+#refitial-customizer .rfp-panel[data-shape=photo] .rfp-wheel {filter:none}
+#refitial-customizer .rfp-panel[data-shape=photo] .rfp-views {grid-template-columns:repeat(2,minmax(0,1fr));max-width:215px}
+#refitial-customizer .rfp-panel[data-shape=photo][data-view=grip] .rfp-wheel {transform:scale(2.75) translate(33%,0)}
+@container rfp-preview (max-height:255px) {
+  #refitial-customizer .rfp-panel[data-shape=photo] .rfp-views {grid-template-columns:1fr;grid-template-rows:repeat(2,1fr);max-height:78px}
+}
