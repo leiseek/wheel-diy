@@ -8,8 +8,8 @@
 想生成可编辑的整盘底图，复制第 3 段，附上真实装车正面图。
 想复用某一款的原始提示词，从第 4 段开始按车型或材质名称查找。
 
-前 3 段是为后续使用新写的模板。请把方括号换成实际资料。没有确认的信息填“待核对”。
-第 4 段起保留最初生成 11 张素材时使用的英文原文。图片生成时用的是内置 image_gen 工具。已生成的 PNG 和 WebP 都在完整包内，运行预览无需再次生图。
+前 3 段是为后续使用新写的模板，已按插件 1.2.0 的新渲染更新。请把方括号换成实际资料。没有确认的信息填“待核对”。
+第 4 段起保留最初生成 11 张素材时使用的英文原文。图片生成时用的是内置 image_gen 工具。已生成的 PNG 和 WebP 都在完整包内，运行预览无需再次生图。这些原文要求底图自带亮光碳纤编织和高光，从 1.2.0 起上下轮圈的碳纤改由代码绘制，会盖住底图上的这一部分。新款底图请用第 3 段，不要照抄旧原文。
 
 
 01  给开发 AI 的项目接手提示词
@@ -21,7 +21,20 @@
 
 保留已有 8 个 SKU、按键放大、顶部 LED 或液晶屏、轮辐、中盖材质、碳纤维亮哑光、握把纹理和缝线效果。不同车型使用各自的结构，禁止给所有方向盘套一套三辐或通用按键。保留当前 WooCommerce 主题的价格、选项、加购、订单字段与失败时恢复原预览的行为。对不确定的商品配置列出待核对项，不要自行推断功能、供货范围或加热费用。
 
-请改动 src/ 中对应的源文件，单独维护 wp/refitial-preview/ 的 PHP 和页面接入代码。运行构建更新离线页面和 assets/runtime.js。检查桌面和手机布局，验证已有车型切换、主图匹配、未识别图片、握把试色、按钮放大、价格和表单字段。若发现站点主题与模拟页面不一致，请明确说明差异。
+材质由 src/wheel.js 在浏览器里用 2D Canvas 绘制，不依赖 WebGL 或外部库。底图坐标是 1254 × 1254，内部按 2508 × 2508 绘制，光照在线性空间计算。各部分的来源如下。
+- 上下轮圈的碳纤维，亮光和哑光都由代码绘制，覆盖底图原有的编织。上圈取握把以上、屏幕外框 lens 以外的区域，下圈取 lower 路径。
+- 握把的 Alcantara、打孔皮和光面皮由代码绘制。底图只提供轮廓和握把上的柔和明暗，绒毛和皮纹的细节取自 assets/materials.png。
+- 缝线、回正标和 6 款车型的按键由代码绘制。中盖、屏幕、金属饰条、轮辐，以及轮圈以外的碳纤小件沿用图片。
+- 换颜色只重新上色，不重算材质。整盘视图输出 1254 像素，放大或高密度屏幕自动用 2508 像素，由 draw.sharpen 切换。
+
+改动材质时按这个标准检查，先看整盘，再放大看细节，并与 .qa/shop/photos/ 里的实物照对比。
+- 亮光碳纤维：2×2 斜纹，在 1254 坐标里每束宽约 6 像素，沿轮圈弯曲。反光是一条宽而柔的亮带，宽窄随轮圈变化，隔着它能看到碳纹，旁边要足够黑。不要硬边白条，也不要在轮圈边缘描亮线。对照 155.webp 和 188.webp。
+- 哑光碳纤维：编织清楚，没有镜面亮带，整盘视图里一眼能与亮光分开。
+- 打孔皮：孔距约 9 像素，孔径约 3.5 像素，交错排列，孔内有深度。靠近缝线、接缝和侧边时不打孔。对照 155.webp、189.webp 和 262.webp。
+- Alcantara：短绒柔和，有大块深浅刷痕，边缘微亮，没有皮革反光。黑色和浅色都要看，浅色不能显脏。
+- 哑光碳纤维和 Alcantara 暂无实物照，拿到后请补进 .qa/shop/photos/ 再校准。
+
+请改动 src/ 中对应的源文件，单独维护 wp/refitial-preview/ 的 PHP 和页面接入代码。运行构建更新离线页面和 assets/runtime.js。检查桌面和手机布局，验证已有车型切换、主图匹配、未识别图片、握把试色、按钮放大、价格和表单字段。若发现站点主题与模拟页面不一致，请明确说明差异。回归测试需要在真实 Chrome 中运行。如果只能在模拟环境检查，请在结果里写明。改动渲染后，比较首次出图和换色的耗时，不要明显变慢。
 
 交付修改后的文件、测试结果、安装与回退方法。确保 WordPress 安装包的顶层目录是 refitial-preview/，其中包含 refitial-preview.php。对测试站与正式站的验证结果分别说明。
 
@@ -46,7 +59,7 @@ SKU 与商品链接  [填写]
 
 如果是新结构，先在 photo-check.html 里试配完整正面图。确认握把材质切换时只影响两侧握把，中间衔接和原有按键始终可见。无法判断按钮或盖板时，请说明需要补拍的角度。不得依据裸骨架猜测功能，也不要把未确认的功能写进商品承诺。
 
-如果我要求整盘全部区域联动，请按实际照片增加独立模板。在 src/models.js 登记 SKU、结构和区域路径，校准握把、内缘缝线、中盖、按钮点击区域、碳纤和顶部显示区域。使用 1254 × 1254 坐标。若底图已有完整按键，不再重复绘制。若需要补画，使用我提供的真实参考图在 src/switches.js 添加专属布局。同步更新 PHP 模板列表与图片特征。保留原有 8 款的匹配结果。
+如果我要求整盘全部区域联动，请按实际照片增加独立模板。在 src/models.js 登记 SKU、结构和区域路径，校准握把、内缘缝线、中盖、按钮点击区域、碳纤和顶部显示区域。使用 1254 × 1254 坐标。碳纤款的编织会按这些区域重新绘制，lower 要贴着下方金属饰条和中盖的边缘走，带屏款用 lens 描出屏幕外框的左半边，右半边自动镜像。放大检查交界处，不能露出底图的旧编织，也不能盖住饰条或屏幕。若底图已有完整按键，不再重复绘制。若需要补画，使用我提供的真实参考图在 src/switches.js 添加专属布局。同步更新 PHP 模板列表与图片特征。保留原有 8 款的匹配结果。
 
 请给出本款的商品编辑页设置建议，标明哪些变化能实时预览、哪些仅由表单提交。若完成代码修改，请构建更新版、执行回归测试并打包。不要直接修改线上店铺。
 
@@ -60,11 +73,11 @@ Create a single front-facing studio cutout of the [brand, model, model year and 
 
 Preserve the exact left and right multifunction controls, rollers and paddle positions visible in the reference. Keep labels legible and preserve their orientation. Do not add controls from a different vehicle. Preserve the actual 12 o’clock feature [plain rim / center stripe / LED shift lights / LCD and LEDs]. Keep screens and lights clear of the center stripe. Retain the original lens shape and do not invent readouts.
 
-Use a tactile [Nappa leather / Alcantara] center cover with soft natural highlights, a narrow rolled edge and realistic inset stitching. Keep the actual cover contour. Keep the badge area unmarked if the configurator adds a separate emblem. Render only the verified carbon areas [locations] as black 2×2 twill with fine woven bundles, curved clearcoat highlights and controlled reflections. Use smooth neutral dark leather for editable grips so the configurator can add grain, perforations, color and stitching. Preserve material seams and the natural transitions into the control pods.
+Use a tactile [Nappa leather / Alcantara] center cover with soft natural highlights, a narrow rolled edge and realistic inset stitching. Keep the actual cover contour. Keep the badge area unmarked if the configurator adds a separate emblem. The configurator draws the weave, lacquer and reflections on the upper and lower rim by itself, for both gloss and matte. Render those verified carbon areas [locations] as a plain, smooth, near-black surface with clean, sharp borders against grips, metal trim and screens. Put no weave, no white highlight stripe and no bright reflections there. Only for carbon parts away from the rim, such as switch surrounds [locations or none], render fine black 2×2 twill with soft, broad reflections, because these parts are shown as photographed. Render the editable grips as smooth, neutral, near-black leather, around #383838 on average, with only the soft shading of their real shape. Leave out visible grain, perforations, stitching, color and sharp highlights on the grips, because the configurator adds them. Preserve material seams and the natural transitions into the control pods.
 
-Deliver one upright, centered, high-resolution square PNG with genuine alpha transparency around the entire wheel and through all openings. Leave a small, even margin and keep the whole rim visible. Use a straight-on camera, soft key light above left, restrained highlights and natural contact shadows at the joints. No floor, no display stand, no driver, no dashboard, no hands, no text outside the product and no watermark.
+Deliver one upright, centered, square PNG, 1254 × 1254 px or larger, with genuine alpha transparency around the entire wheel and through all openings. Keep the outer edge of the rim as one clean, unbroken outline with no shadow or glow outside it, because the configurator traces this outline to bend the materials around the rim. Leave a small, even margin and keep the whole rim visible. Use a straight-on camera, soft key light above left, restrained highlights and natural contact shadows at the joints. No floor, no display stand, no driver, no dashboard, no hands, no text outside the product and no watermark.
 
-生成后按实拍校对，再标定交互区域。模板只负责生成图片，不能直接生成商品字段或可以投入生产的区域坐标。
+生成后按实拍校对，再标定交互区域。把底图缩放到 1254 × 1254 后存入 assets/models/，运行 build:images 生成 WebP。装上碳纤和三种握把材质后，与同款实物照并排看整盘和放大效果。模板只负责生成图片，不能直接生成商品字段或可以投入生产的区域坐标。
 
 
 04  已用素材的逐张原始提示词
