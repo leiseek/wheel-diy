@@ -139,6 +139,7 @@ window.RefitialPreview = {
         for (const button of buttons) {
           button.setAttribute('aria-pressed', String(button.dataset.view === name));
         }
+        sharpen();
         wheel.setAttribute('aria-label', m.name + ' · ' + (name==='controls'?copy[6]:copy[views.indexOf(name)+1]));
         caption();
       }
@@ -167,6 +168,16 @@ window.RefitialPreview = {
         else if (panel.dataset.view === 'grip' && (key === 'carbon-finish' || key === 'stripe')) view('top');
         else if (panel.dataset.view === 'top' && (key === 'grip-color' || key === 'grip-material' || key === 'stitching-color')) view('grip');
       };
+      // Keep zoomed views and dense screens crisp. The scales match bind.css.
+      const zoom = { grip: 3, top: 3.2, controls: 3.5 };
+      function sharpen() {
+        if (wheel.clientWidth) draw.sharpen(wheel.clientWidth * (zoom[panel.dataset.view] || 1) * (window.devicePixelRatio || 1));
+      }
+      if (window.ResizeObserver) {
+        const watcher = new ResizeObserver(sharpen);
+        watcher.observe(wheel);
+        events.signal.addEventListener('abort', () => watcher.disconnect());
+      }
       view('full');
       render();
       return true;

@@ -88,7 +88,13 @@ document.addEventListener('DOMContentLoaded',function(){
       activePlate=profile.id;
     }
     drawPad(state,profile);
+    sharpen();
     draw(state,pad);
+  }
+  // Give the canvas the pixels that this zoom and screen can show.
+  const zoom={grip:2.9,carbon:3.35,controls:3.55};
+  function sharpen(){
+    if(canvas.clientWidth) draw?.sharpen(canvas.clientWidth*(zoom[pv.dataset.view]||1)*(window.devicePixelRatio||1));
   }
   function updateList(radios){
     const rows=document.createDocumentFragment();
@@ -158,6 +164,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   function view(name,x,y){
     pv.dataset.view=name;
+    sharpen();
     if(name==='grip') focusPoint(x??.17,y??.39);
     if(name==='controls') focusPoint(x,y);
     if(name==='carbon') focusPoint(x??.5,y??(profile.shape==='square'?.213:.08));
@@ -221,7 +228,7 @@ document.addEventListener('DOMContentLoaded',function(){
     const a=document.createElement('a');
     const cover=pv.dataset.view==='cover';
     a.download='Refitial-'+(cover?state.cover:[state.profile,state.shape,state.material,state.finish].join('-'))+'.png';
-    a.href=(cover?pad:canvas).toDataURL('image/png');
+    a.href=(cover?pad:draw.image()).toDataURL('image/png');
     a.click();
   });
 
@@ -232,6 +239,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   window.addEventListener('scroll',scrollState,{passive:true});
   window.addEventListener('resize',scrollState);
+  if(window.ResizeObserver) new ResizeObserver(sharpen).observe(canvas);
   window.addEventListener('pageshow',()=>{render();scrollState();});
   scrollState();
   // Reverse tabbing can place the focused option under the sticky preview.

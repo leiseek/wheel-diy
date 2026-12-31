@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Refitial Wheel Preview
  * Description: Matches steering wheel previews by SKU or featured image and supports grip previews on approved photos.
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -291,8 +291,11 @@ async function run([id,photo,shape,carbon,display,width,height,lang],mode='norma
       assert.equal(await el('.rfp-panel').getAttribute('data-view'),'controls');
       const pan=await el('.rfp-wheel').evaluate(e=>parseFloat(e.style.getPropertyValue('--rfp-x')));
       assert(i===0 ? pan>15 : pan< -15);
-      assert.equal((await snapshot()).changed,0);
+      // Close views may use a larger canvas. The full wheel comes back unchanged.
+      const [pixels,wanted]=await el('.rfp-wheel').evaluate(c=>[c.width,c.clientWidth*3.5*devicePixelRatio]);
+      assert.equal(pixels,wanted>1317?2508:1254,'zoomed canvas size');
       await view('full');
+      assert.equal((await snapshot()).changed,0);
     }
     for(const name of ['grip','top','cover','full'])await view(name);
     assert.deepEqual(await page.evaluate(()=>window.checkoutEntries()),initial,'Changing view edited checkout data');

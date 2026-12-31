@@ -1,5 +1,5 @@
 === Refitial Wheel Preview ===
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 
 供 refitial.com 的 WooCommerce 商品页和原有 Refitial 定制器使用。保留主题表单、价格、加购与订单逻辑。请先在测试站验证，启用后清除页面缓存。
 

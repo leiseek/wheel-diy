@@ -72,7 +72,7 @@ WordPress 插件包为单独的 `refitial-preview-wp.zip`。仅在含现有 Refi
 
 已有模板可在后台直接复用。若只需在原照片上试配握把，可以先走主图试色流程。需要整盘联动的新结构请制作一份新模板。优先使用方向盘摆正、无遮挡、拍到完整中盖与轮辐的正面图。需要随配置变化的材质尽量用黑色底，保留原件真实高光和接缝。
 
-开发包中先将透明正面底图保存到 `assets/models/<图号>.png`。在 `src/models.js` 复制相近条目，替换 SKU、商品信息与图号。所有路径基于 1254 × 1254 画布。用 `pad` 和可选 `form` 标定中盖，用 `grip`、`axis`、`seams` 标定握把与车线，再核对 `stripe`、`lower`、`display`、`carbon` 等配置。在 `controls` 中填写左侧按键中心及宽高，右侧按中轴镜像定位。装配图自带按键的款式不填 `switches`。需要补齐按键时，在 `src/switches.js` 添加专属绘制函数，并将对应键名填入 `switches`。同步在 `wp/refitial-preview/refitial-preview.php` 的 `refitial_preview_models()` 登记名称和 SKU。要让其他 SKU 也能按同一张新主图匹配，请补充图片特征。
+开发包中先将透明正面底图保存到 `assets/models/<图号>.png`。在 `src/models.js` 复制相近条目，替换 SKU、商品信息与图号。所有路径基于 1254 × 1254 画布。用 `pad` 和可选 `form` 标定中盖，用 `grip`、`axis`、`seams` 标定握把与车线，再核对 `stripe`、`lower`、`display`、`carbon` 等配置。碳纤款的亮光和哑光编织都由脚本绘制，会盖住底图上的碳纤，因此 `lower` 要贴着金属饰条和中盖的边缘走，带屏款用 `lens` 描出左半边屏幕的外框，右半边自动镜像。在 `controls` 中填写左侧按键中心及宽高，右侧按中轴镜像定位。装配图自带按键的款式不填 `switches`。需要补齐按键时，在 `src/switches.js` 添加专属绘制函数，并将对应键名填入 `switches`。同步在 `wp/refitial-preview/refitial-preview.php` 的 `refitial_preview_models()` 登记名称和 SKU。要让其他 SKU 也能按同一张新主图匹配，请补充图片特征。
 
 `src/config.js` 配置离线选项与加价，`src/models.js` 中的 price 是各款基础价。线上价格始终由原站管理。使用 Node.js 20.9 或更新版本，在开发项目根目录执行以下命令。
 
